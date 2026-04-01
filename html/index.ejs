@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workoholic | Modern Work Management</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased text-slate-700 relative overflow-hidden" style="background: #F9FAFB;">
+    <!-- Pastel Background Blobs -->
+    <div style="position:fixed; top:-100px; left:-100px; width:400px; height:400px; background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%); border-radius: 50%; z-index: 0; pointer-events: none;"></div>
+    <div style="position:fixed; top:20%; right:-150px; width:450px; height:450px; background: radial-gradient(circle, rgba(251,207,232,0.15) 0%, transparent 70%); border-radius: 50%; z-index: 0; pointer-events: none;"></div>
+    <div style="position:fixed; bottom:-100px; left:10%; width:350px; height:350px; background: radial-gradient(circle, rgba(191,219,254,0.15) 0%, transparent 70%); border-radius: 50%; z-index: 0; pointer-events: none;"></div>
+
+    <%- include( '../public/nav/public-nav.ejs' ); %>
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 pt-40 pb-20 fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="space-y-8 relative z-10 text-center lg:text-left">
+                <!-- Highlight -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-50 border border-violet-100 text-violet-500 text-xs font-bold uppercase tracking-widest mx-auto lg:mx-0">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Productivity Platform</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight flex flex-col gap-3 lg:gap-5">
+                    <span class="block">Get your work done.</span>
+                    <span class="relative inline-block self-center lg:self-start">
+                        <span class="absolute bottom-1 left-0 right-0 h-[35%] bg-violet-100 rounded-lg -z-10"></span>
+                        <span class="relative text-violet-600">Manage Your Team.</span>
+                    </span>
+                </h1>
+                
+                <p class="text-xl text-slate-500 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+                    Turn your team on to productivity with perfect task management and real-time reporting. Simple, aesthetic, and built for modern teams.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start pt-4">
+                    <a href="/login" class="w-full sm:w-auto px-10 py-5 bg-gradient-to-r from-violet-500 to-fuchsia-400 hover:from-violet-600 hover:to-fuchsia-500 text-white rounded-2xl font-bold shadow-xl shadow-violet-100 transition-all active:scale-[0.98] flex items-center justify-center gap-2 group">
+                        <span>Get Started Now</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="/demo" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 text-slate-600 rounded-2xl font-bold border border-slate-100 shadow-sm transition-all active:scale-[0.98] text-center">
+                        View Demo
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-6 pt-6 justify-center lg:justify-start">
+                    <div class="flex -space-x-4">
+                        <% [1,2,3,4].forEach(i => { %>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center shadow-sm">
+                                <i data-lucide="user" class="w-5 h-5 text-slate-300"></i>
+                            </div>
+                        <% }) %>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-500 underline decoration-indigo-200 underline-offset-4">Join 2,000+ modern teams</p>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative group">
+                <!-- Background blobs -->
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-indigo-100 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-pink-100 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
+                
+                <div class="relative bg-white/40 backdrop-blur-md rounded-[3rem] border border-white/50 shadow-2xl p-6 transform group-hover:-translate-y-2 transition-transform duration-700 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=2000&auto=format&fit=crop" alt="Hero Illustration"  
+                         class="w-full h-auto rounded-[2rem] select-none shadow-sm" draggable="false">
+                    
+                    <!-- Floating Card Example -->
+                    <!-- Floating Card Removed -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <style>
+        .animate-bounce-slow {
+            animation: bounceSlow 3s infinite ease-in-out;
+        }
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-30%) translateX(10px); }
+        }
+    </style>
+</body>
+</html>

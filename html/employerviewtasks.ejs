@@ -1,0 +1,141 @@
+<div class="max-w-3xl mx-auto shadow-sm rounded-[2.5rem] border border-slate-100 bg-white overflow-hidden fade-in text-left">
+    <!-- Header -->
+    <div class="bg-indigo-50/50 px-10 py-8 border-b border-indigo-100 flex items-center justify-between">
+        <div class="flex items-center gap-5">
+            <div class="w-12 h-12 bg-indigo-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-100">
+                <i data-lucide="file-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Review Submission</h2>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase font-extrabold tracking-widest leading-none">Task ID: <%=data[0]._id%></p>
+            </div>
+        </div>
+        <div class="hidden sm:block">
+             <span class="px-4 py-2 rounded-xl bg-amber-50 text-amber-600 text-[10px] font-extrabold uppercase tracking-widest border border-amber-100 shadow-sm leading-none">Pending Review</span>
+        </div>
+    </div>
+
+    <!-- Details Body -->
+    <div class="p-10 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <!-- Task Title -->
+            <div class="space-y-3">
+                <label class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
+                    Task Title
+                </label>
+                <div class="px-6 py-4 rounded-2xl bg-slate-50 border border-slate-100 text-slate-600 font-bold text-sm">
+                    <%=data[0].task%>
+                </div>
+            </div>
+
+            <!-- Current Status -->
+            <div class="space-y-3">
+                <label class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                    <i data-lucide="activity" class="w-4 h-4 text-slate-400"></i>
+                    Submission Status
+                </label>
+                <div class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-slate-50 border border-slate-100 text-slate-600 font-bold text-sm w-full">
+                    <div class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></div>
+                    Ready for Review
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Notes -->
+        <div class="space-y-3">
+            <label class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-slate-400"></i>
+                Employee's Comments
+            </label>
+            <div class="px-6 py-6 rounded-2xl bg-slate-50 border border-slate-100 text-slate-500 text-sm italic leading-relaxed min-h-[80px]">
+                "<%=data[0].submissionmessage || 'No additional notes provided by the employee.'%>"
+            </div>
+        </div>
+
+        <!-- Action Area: Download -->
+        <% if (data[0].submission && data[0].submission.data) { %>
+        <div class="p-8 rounded-[2rem] bg-indigo-500 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl shadow-indigo-100 relative overflow-hidden group">
+            <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform"></div>
+            
+            <div class="flex items-center gap-5 relative z-10">
+                <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md">
+                    <i data-lucide="file-text" class="w-8 h-8 text-white"></i>
+                </div>
+                <div>
+                    <p class="text-lg font-bold leading-tight">Submitted File</p>
+                    <p class="text-indigo-100 text-[10px] font-bold uppercase tracking-widest mt-1">Review the document details</p>
+                </div>
+            </div>
+            
+            <a href="/rest/viewsubmisssion/<%=data[0]._id%>/download" class="relative z-10 flex items-center gap-3 px-8 py-4 bg-white text-indigo-600 hover:bg-indigo-50 rounded-2xl font-bold shadow-lg transition-all active:scale-95 group/btn">
+                <i data-lucide="download" class="w-5 h-5 group-hover/btn:translate-y-1 transition-transform"></i>
+                <span>Download Document</span>
+            </a>
+        </div>
+        <% } %>
+
+        <!-- Manager Feedback Form -->
+        <div class="pt-10 border-t border-slate-50 space-y-6">
+            <div class="space-y-3">
+                <label for="reviewStatus" class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                    <i data-lucide="check-square" class="w-4 h-4 text-slate-400"></i>
+                    Final Determination
+                </label>
+                <div class="relative group">
+                    <select id="reviewStatus" class="w-full appearance-none px-6 py-4 rounded-2xl bg-white border border-slate-100 focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100 outline-none transition-all text-slate-700 shadow-sm cursor-pointer font-bold">
+                        <option value="1">Keep Under Review</option>
+                        <option value="0">Requires Revision (Send back to Pending)</option>
+                        <option value="2">Approve & Mark Completed</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none group-hover:text-indigo-500 transition-colors"></i>
+                </div>
+            </div>
+
+            <button onclick="updateReviewStatus('<%=data[0]._id%>')" id="updateReviewBtn"
+                class="w-full py-5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-2xl font-bold shadow-lg shadow-indigo-100 transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+                <i data-lucide="save" class="w-5 h-5"></i>
+                <span>Confirm Review Status</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    function updateReviewStatus(id) {
+        const $btn = $("#updateReviewBtn");
+        const status = $("#reviewStatus").val();
+        const originalContent = $btn.html();
+
+        $btn.prop('disabled', true).html('<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Updating...');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        $.ajax({
+            url: "/rest/submittask/" + id,
+            type: 'POST',
+            data: { status: status, message: "Manager updated status" },
+            success: function(res) {
+                if (typeof showToast === 'function') {
+                    showToast('Status Updated', 'The task has been successfully updated.', 'success');
+                }
+                $btn.html('<i data-lucide="check" class="w-5 h-5"></i> Updated!');
+                
+                // Refresh the manager dashboard if we're in that context
+                setTimeout(() => {
+                    if ($('#maincontent').length) {
+                         window.location.reload(); 
+                    }
+                }, 1500);
+            },
+            error: function() {
+                if (typeof showToast === 'function') {
+                    showToast('Update Failed', 'An error occurred during status update.', 'error');
+                }
+                $btn.prop('disabled', false).html(originalContent);
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        });
+    }
+</script>

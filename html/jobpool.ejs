@@ -1,0 +1,154 @@
+<%- include( '../public/nav/header.ejs'); %>
+
+<div class="space-y-8 fade-in pb-12">
+    <% if(!locals.jobpool) { %>
+        <!-- Getting Started State -->
+        <div class="max-w-xl mx-auto mt-20 text-center space-y-6 bg-white p-12 rounded-[3rem] border border-slate-100 shadow-sm relative overflow-hidden group">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-emerald-50 rounded-full blur-3xl opacity-50 group-hover:scale-110 transition-transform duration-700"></div>
+            
+            <div class="relative z-10 space-y-6">
+                <div class="w-20 h-20 bg-emerald-100 rounded-3xl flex items-center justify-center text-emerald-600 shadow-xl shadow-emerald-50 border border-emerald-200 mx-auto transform -rotate-6 group-hover:rotate-0 transition-transform">
+                    <i data-lucide="rocket" class="w-10 h-10"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Getting Started</h1>
+                    <p class="text-slate-400 mt-2 font-medium">Empower your team with freedom. Shared tasks mean shared responsibility.</p>
+                </div>
+                <button onclick="createJobPool(this)" class="px-8 py-4 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl font-bold shadow-lg shadow-emerald-100 transition-all active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                    <span>Initialize Job Pool</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    <% } %>
+
+    <% if(locals.jobpool) { %>
+        <!-- Job Pool Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 text-left">
+            <div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 shadow-lg shadow-emerald-50 border border-emerald-200">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                    <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">Job Pool</h1>
+                </div>
+                <p class="text-sm text-slate-400 mt-2 font-medium">
+                    <%= locals.role == 2 ? 'Manage shared tasks available for your team.' : 'Select and claim tasks from the public pool.' %>
+                </p>
+            </div>
+            
+            <div class="flex items-center gap-2 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest leading-none bg-white px-4 py-2 rounded-xl border border-slate-100 shadow-sm">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                <span><%= jobpool.length %> Available Roles</span>
+            </div>
+        </div>
+
+        <!-- Jobs Table -->
+        <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden text-left">
+            <div class="overflow-x-auto text-left">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/50">
+                            <th class="px-8 py-5 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">ID</th>
+                            <th class="px-8 py-5 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Task Name</th>
+                            <th class="px-8 py-5 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Description</th>
+                            <th class="px-8 py-5 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Deadline</th>
+                            <th class="px-8 py-5 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        <% for(var i=0; i < jobpool.length; i++) { %>
+                        <tr id="job-row-<%= jobpool[i]._id %>" class="hover:bg-slate-50/50 transition-colors group">
+                            <td class="px-8 py-6">
+                                <span class="bg-slate-100 text-slate-400 px-3 py-1 rounded-lg text-[10px] font-bold font-mono border border-slate-200"><%=jobpool[i]._id.toString().substring(0,6)%></span>
+                            </td>
+                            <td class="px-8 py-6">
+                                <p class="font-bold text-slate-800 group-hover:text-emerald-600 transition-colors"><%=jobpool[i].task%></p>
+                            </td>
+                            <td class="px-8 py-6">
+                                <p class="text-sm text-slate-500 line-clamp-1 max-w-[200px]" title="<%=jobpool[i].message%>"><%=jobpool[i].message%></p>
+                            </td>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-2 text-slate-400 text-xs font-medium">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-rose-300"></i>
+                                    <%=jobpool[i].date.toLocaleDateString()%>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <% if(locals.role == 1){ %>
+                                    <button onclick="pickJob('<%=jobpool[i]._id%>')" class="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-100 transition-all active:scale-95 group/btn">
+                                        <span>Pick Job</span>
+                                        <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                                    </button>
+                                <% } %>
+                                <% if(locals.role == 2){ %>
+                                    <button onclick="deleteJob('<%=jobpool[i]._id%>')" class="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-500 text-xs font-bold rounded-xl transition-all active:scale-95 group/btn">
+                                        <i data-lucide="trash-2" class="w-4 h-4 text-rose-400 group-hover/btn:scale-110 transition-transform"></i>
+                                        <span>Remove</span>
+                                    </button>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+            
+            <% if(jobpool.length === 0) { %>
+                <div class="p-20 text-center space-y-4">
+                     <i data-lucide="clipboard-list" class="w-12 h-12 text-slate-100 mx-auto"></i>
+                     <p class="text-sm font-medium text-slate-400">The job pool is currently empty. Check back later!</p>
+                </div>
+            <% } %>
+        </div>
+    <% } %>
+</div>
+
+<!-- Scripts -->
+<script>
+    function pickJob(id) {
+        const $row = $('#job-row-' + id);
+        $row.addClass('opacity-50 pointer-events-none');
+        
+        $.ajax({
+            url: "/pickjob/" + id,
+            type: "GET",
+            success: function(res) {
+                if (typeof showToast === 'function') {
+                    showToast('Job Claimed', 'Task has been added to your dashboard.', 'success');
+                }
+                $row.fadeOut(500, function() { $(this).remove(); });
+            },
+            error: function() {
+                if (typeof showToast === 'function') {
+                    showToast('Error', 'Could not pick job. Try again.', 'error');
+                }
+                $row.removeClass('opacity-50 pointer-events-none');
+            }
+        });
+    }
+
+    function deleteJob(id) {
+        if (!confirm('Are you sure you want to remove this task from the pool?')) return;
+        const $row = $('#job-row-' + id);
+        
+        $.ajax({
+            url: "/deletejob/" + id,
+            type: "GET",
+            success: function() {
+                if (typeof showToast === 'function') {
+                    showToast('Deleted', 'Job has been removed from the pool.', 'success');
+                }
+                $row.fadeOut(500, function() { $(this).remove(); });
+            }
+        });
+    }
+
+    function createJobPool(btn) {
+        $(btn).prop('disabled', true).html('<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Initializing...');
+        lucide.createIcons();
+        window.location.assign('/onboarding'); // Or appropriate init route
+    }
+</script>
+
+<%- include( '../public/nav/footer.ejs'); %>

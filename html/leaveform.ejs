@@ -1,0 +1,122 @@
+<%- include( '../public/nav/header.ejs'); %>
+
+<div class="max-w-3xl mx-auto fade-in pb-12">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:32px;">
+        <div style="width:48px;height:48px;background:linear-gradient(135deg,#fce7f3,#FBCFE8);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#be185d;box-shadow:0 4px 12px rgba(251,207,232,0.3);">
+            <i data-lucide="calendar-days" style="width:22px;height:22px;"></i>
+        </div>
+        <div>
+            <h1 style="font-size:22px;font-weight:800;color:#374151;letter-spacing:-0.3px;">Leave Request</h1>
+            <p style="font-size:13px;color:#A78BFA;margin-top:2px;">Submit your time-off request for approval</p>
+        </div>
+    </div>
+
+    <div style="background:#fff;border-radius:28px;border:1px solid #ede9fe;padding:36px;box-shadow:0 4px 24px rgba(167,139,250,0.08);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(251,207,232,0.15) 0%,transparent 70%);border-radius:50%;"></div>
+
+        <form id="leaveForm" style="position:relative;z-index:1;display:flex;flex-direction:column;gap:28px;">
+
+            <!-- Leave Type -->
+            <div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:14px;">
+                    <i data-lucide="tag" style="width:14px;height:14px;color:#A78BFA;"></i>
+                    Type of time-off requested
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <% const types = ["Vacation", "Sick Leave", "Maternity", "Paternity", "Bereavement", "Jury Duty", "Other"] %>
+                    <% types.forEach((type) => { %>
+                    <label class="leave-opt" style="display:flex;align-items:center;padding:13px 16px;border-radius:14px;border:1.5px solid #ede9fe;background:#faf8ff;cursor:pointer;transition:all 0.2s;gap:10px;"
+                        onmouseover="this.style.borderColor='#A78BFA';this.style.background='#f5f3ff'"
+                        onmouseout="if(!this.querySelector('input').checked){this.style.borderColor='#ede9fe';this.style.background='#faf8ff';}">
+                        <input type="radio" name="leavetype" value="<%= type %>" required class="peer opacity-0 absolute"
+                            onchange="document.querySelectorAll('.selection-dot').forEach(el=>el.style.display='none');this.closest('label').querySelector('.selection-dot').style.display='block';">
+                        <div style="width:18px;height:18px;border-radius:50%;border:2px solid #ddd6fe;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;">
+                            <div class="selection-dot" style="width:10px;height:10px;border-radius:50%;background:#A78BFA;display:none;"></div>
+                        </div>
+                        <span style="font-size:13px;font-weight:600;color:#374151;"><%= type %></span>
+                    </label>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- Dates -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;">
+                        <i data-lucide="calendar-plus" style="width:14px;height:14px;color:#FBCFE8;"></i>
+                        Start Date
+                    </label>
+                    <input type="date" id="startdate" name="startdate" required
+                        style="width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #ddd6fe;background:#faf8ff;color:#374151;font-size:14px;transition:all 0.2s;outline:none;"
+                        onfocus="this.style.borderColor='#A78BFA';this.style.boxShadow='0 0 0 3px rgba(167,139,250,0.15)'"
+                        onblur="this.style.borderColor='#ddd6fe';this.style.boxShadow='none'">
+                </div>
+                <div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;">
+                        <i data-lucide="calendar-check" style="width:14px;height:14px;color:#FBCFE8;"></i>
+                        End Date
+                    </label>
+                    <input type="date" id="enddate" name="enddate" required
+                        style="width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #ddd6fe;background:#faf8ff;color:#374151;font-size:14px;transition:all 0.2s;outline:none;"
+                        onfocus="this.style.borderColor='#A78BFA';this.style.boxShadow='0 0 0 3px rgba(167,139,250,0.15)'"
+                        onblur="this.style.borderColor='#ddd6fe';this.style.boxShadow='none'">
+                </div>
+            </div>
+
+            <!-- Reason -->
+            <div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;">
+                    <i data-lucide="message-square" style="width:14px;height:14px;color:#6EE7B7;"></i>
+                    Reason for Leave
+                </label>
+                <textarea id="message" name="message" placeholder="Provide a brief explanation..." required rows="4"
+                    style="width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #ddd6fe;background:#faf8ff;color:#374151;font-size:14px;transition:all 0.2s;outline:none;resize:none;"
+                    onfocus="this.style.borderColor='#A78BFA';this.style.boxShadow='0 0 0 3px rgba(167,139,250,0.15)'"
+                    onblur="this.style.borderColor='#ddd6fe';this.style.boxShadow='none'"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div style="padding-top:16px;border-top:1px solid #f3f0ff;">
+                <button type="submit" id="submitBtn"
+                    style="width:100%;padding:15px;border-radius:16px;font-weight:700;font-size:14px;color:white;border:none;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#A78BFA,#FBCFE8);box-shadow:0 6px 20px rgba(167,139,250,0.25);"
+                    onmouseover="this.style.transform='scale(1.02)';this.style.boxShadow='0 8px 24px rgba(167,139,250,0.35)'"
+                    onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 20px rgba(167,139,250,0.25)'"
+                    onmousedown="this.style.transform='scale(0.98)'">
+                    <i data-lucide="send" style="width:17px;height:17px;"></i>
+                    <span>Submit Leave Request</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $('#leaveForm').on('submit', function (event) {
+        event.preventDefault();
+        const $btn = $('#submitBtn');
+        const originalContent = $btn.html();
+        $btn.prop('disabled', true).html('<i data-lucide="loader-2" style="width:17px;height:17px;display:inline;"></i> Submitting...');
+        lucide.createIcons();
+        var formData = $(this).serialize();
+        $.ajax({
+            type: 'POST', url: '/applyleave', data: formData,
+            success: function (data) {
+                if (data.status == '1') {
+                    if (typeof showToast === 'function') showToast('Success', 'Your leave request has been submitted.', 'success');
+                    $btn.html('<i data-lucide="check" style="width:17px;height:17px;display:inline;"></i> Request Sent');
+                    $('#leaveForm')[0].reset();
+                } else {
+                    if (typeof showToast === 'function') showToast('Submission Failed', 'Check if you are part of a team.', 'error');
+                    $btn.html('<i data-lucide="alert-circle" style="width:17px;height:17px;display:inline;"></i> Failed');
+                }
+                setTimeout(() => { $btn.prop('disabled', false).html(originalContent); lucide.createIcons(); }, 3000);
+            },
+            error: function () {
+                if (typeof showToast === 'function') showToast('Network Error', 'Please try again later.', 'error');
+                $btn.prop('disabled', false).html(originalContent); lucide.createIcons();
+            }
+        });
+    });
+</script>
+
+<%- include( '../public/nav/footer.ejs'); %>

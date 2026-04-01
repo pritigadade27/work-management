@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.git
+.env
+.gitignore
+Dockerfile
+.dockerignore
+README.md
+REST/*.http
+html/test_*.ejs
+public/test_*.js

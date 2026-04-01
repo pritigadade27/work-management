@@ -1,0 +1,196 @@
+<%- include( '../public/nav/header.ejs'); %>
+
+<div class="space-y-8 pb-12 fade-in">
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        <!-- Clock Card — Lavender -->
+        <div class="rounded-[2rem] p-7 flex justify-between items-center relative overflow-hidden group cursor-default"
+            style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 50%, #c4b5fd 100%); border: 1px solid #c4b5fd; box-shadow: 0 8px 24px rgba(167,139,250,0.2);">
+            <div style="position:absolute; right:-20px; top:-20px; width:120px; height:120px; background:rgba(255,255,255,0.25); border-radius:50%; filter:blur(20px);"></div>
+            <div style="position: relative; z-index:1;">
+                <p style="color: #7c3aed; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Current Time</p>
+                <h2 style="font-size:28px; font-weight:800; color:#4c1d95; letter-spacing:-0.5px;" id="date-time">00:00:00</h2>
+                <p style="color:#8b5cf6; font-size:12px; margin-top:6px; font-weight:500;" id="today">Loading date...</p>
+            </div>
+            <div style="width:52px; height:52px; background:rgba(255,255,255,0.5); border-radius:16px; display:flex; align-items:center; justify-content:center; color:#7c3aed; position:relative; z-index:1; transition: transform 0.2s;" class="group-hover:scale-110">
+                <i data-lucide="clock" style="width:26px; height:26px;"></i>
+            </div>
+        </div>
+
+        <!-- Tasks Completed — Mint -->
+        <div class="rounded-[2rem] p-7 flex justify-between items-center group cursor-default"
+            style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%); border: 1px solid #6EE7B7; box-shadow: 0 8px 24px rgba(110,231,183,0.15);">
+            <div>
+                <p style="color: #065f46; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Tasks Completed</p>
+                <h2 style="font-size:28px; font-weight:800; color:#047857;">0</h2>
+                <p style="color:#6EE7B7; font-size:12px; margin-top:6px; font-weight:500;">Total so far</p>
+            </div>
+            <div style="width:52px; height:52px; background:rgba(255,255,255,0.6); border-radius:16px; display:flex; align-items:center; justify-content:center; color:#10b981; transition: transform 0.2s;" class="group-hover:scale-110">
+                <i data-lucide="check-circle-2" style="width:26px; height:26px;"></i>
+            </div>
+        </div>
+
+        <!-- Upcoming Tasks — Baby Pink -->
+        <div class="rounded-[2rem] p-7 flex justify-between items-center group cursor-default"
+            style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #FBCFE8 100%); border: 1px solid #FBCFE8; box-shadow: 0 8px 24px rgba(251,207,232,0.25);">
+            <div>
+                <p style="color: #9d174d; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Upcoming Tasks</p>
+                <h2 style="font-size:28px; font-weight:800; color:#be185d;"><%= pendingcount%></h2>
+                <p style="color:#f9a8d4; font-size:12px; margin-top:6px; font-weight:500;">Pending works</p>
+            </div>
+            <div style="width:52px; height:52px; background:rgba(255,255,255,0.6); border-radius:16px; display:flex; align-items:center; justify-content:center; color:#ec4899; transition: transform 0.2s;" class="group-hover:scale-110">
+                <i data-lucide="calendar" style="width:26px; height:26px;"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tasks Table -->
+    <div style="background: #fff; border-radius: 28px; border: 1px solid #ede9fe; box-shadow: 0 4px 20px rgba(167,139,250,0.08); overflow: hidden;">
+
+        <!-- Table Header -->
+        <div style="padding: 24px 32px; border-bottom: 1px solid #f3f0ff; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to right, #faf8ff, #fefcff);">
+            <div>
+                <h2 style="font-size:18px; font-weight:700; color:#374151;">Operational Tasks</h2>
+                <p style="font-size:12px; color:#A78BFA; margin-top:2px;">Review and manage your daily assignments</p>
+            </div>
+            <div style="display:flex; background:#f9f7ff; padding:4px; border-radius:14px; border:1px solid #ede9fe; gap:2px;">
+                <button style="padding:6px 16px; font-size:11px; font-weight:700; border-radius:10px; background:#fff; color:#A78BFA; border:1px solid #ddd6fe; box-shadow:0 1px 4px rgba(167,139,250,0.1); cursor:pointer;">Upcoming Week</button>
+                <button style="padding:6px 16px; font-size:11px; font-weight:700; border-radius:10px; background:transparent; color:#9ca3af; border:none; cursor:pointer;" onmouseover="this.style.color='#A78BFA'" onmouseout="this.style.color='#9ca3af'">This Month</button>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div style="overflow-x: auto;">
+            <table style="width:100%; border-collapse:collapse; text-align:left;">
+                <thead>
+                    <tr style="background: linear-gradient(to right, #faf8ff, #f8f5ff);">
+                        <th style="padding: 14px 32px; font-size:10px; font-weight:800; color:#A78BFA; text-transform:uppercase; letter-spacing:0.08em;">Topic</th>
+                        <th style="padding: 14px 32px; font-size:10px; font-weight:800; color:#A78BFA; text-transform:uppercase; letter-spacing:0.08em;">Message</th>
+                        <th style="padding: 14px 32px; font-size:10px; font-weight:800; color:#A78BFA; text-transform:uppercase; letter-spacing:0.08em;">Status</th>
+                        <th style="padding: 14px 32px; font-size:10px; font-weight:800; color:#A78BFA; text-transform:uppercase; letter-spacing:0.08em; text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for(var i=0; i < data.length; i++) { %>
+                    <tr style="border-bottom:1px solid #faf8ff; transition:background 0.15s;" onmouseover="this.style.background='#faf5ff'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 18px 32px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <img src="/<%= data[i].employerid%>/photos/view" onerror="this.src='https://i.ibb.co/yNGW4gg/avatar.png'" alt=""
+                                    style="width:40px; height:40px; border-radius:12px; border:2px solid #fff; box-shadow:0 2px 8px rgba(167,139,250,0.15); background:#f3f0ff; object-fit:cover;">
+                                <div>
+                                    <p style="font-weight:700; color:#374151; font-size:14px;"><%= data[i].task%></p>
+                                    <p style="font-size:11px; color:#A78BFA; margin-top:2px;"><%= data[i].date.toLocaleDateString() %></p>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 18px 32px;">
+                            <p style="font-size:13px; color:#6b7280; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><%= data[i].message%></p>
+                        </td>
+                        <td style="padding: 18px 32px;">
+                            <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:100px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;
+                                <%if (data[i].status==0) { %> background:#fff1f2; color:#be185d; border:1px solid #FBCFE8; <%}%>
+                                <%if (data[i].status==1) { %> background:#fffbeb; color:#b45309; border:1px solid #fde68a; <%}%>
+                                <%if (data[i].status==2) { %> background:#ecfdf5; color:#065f46; border:1px solid #6EE7B7; <%}%>">
+                                <span style="width:6px;height:6px;border-radius:50%;
+                                    <%if (data[i].status==0) { %>background:#FBCFE8;<%}%>
+                                    <%if (data[i].status==1) { %>background:#fcd34d;<%}%>
+                                    <%if (data[i].status==2) { %>background:#6EE7B7;<%}%>"></span>
+                                <%= data[i].status==0 ? 'Pending' : data[i].status==1 ? 'In Review' : 'Completed' %>
+                            </span>
+                        </td>
+                        <td style="padding: 18px 32px; text-align:right;">
+                            <button onclick="loadTask('<%=data[i]._id%>')"
+                                style="padding:8px; border-radius:10px; border:none; background:transparent; color:#ddd6fe; cursor:pointer; transition:all 0.15s;"
+                                onmouseover="this.style.background='#f5f3ff'; this.style.color='#A78BFA'" onmouseout="this.style.background='transparent'; this.style.color='#ddd6fe'">
+                                <i data-lucide="external-link" style="width:18px; height:18px;"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Footer -->
+        <div style="padding: 20px 32px; border-top:1px solid #f3f0ff; display:flex; justify-content:space-between; align-items:center; background: linear-gradient(to right, #faf8ff, #fefcff);">
+            <button style="display:flex; align-items:center; gap:6px; padding:8px 16px; font-size:12px; font-weight:700; color:#FBCFE8; border:1px solid #fce7f3; border-radius:12px; background:transparent; cursor:pointer; transition:all 0.15s;"
+                onmouseover="this.style.background='#fff1f2'" onmouseout="this.style.background='transparent'">
+                <i data-lucide="trash-2" style="width:14px; height:14px;"></i>
+                Clear All
+            </button>
+            <button style="display:flex; align-items:center; gap:6px; padding:10px 24px; font-size:12px; font-weight:700; color:#7c3aed; border:1px solid #ddd6fe; border-radius:12px; cursor:pointer; transition:all 0.2s; background: linear-gradient(135deg, #faf5ff, #ede9fe);"
+                onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 4px 12px rgba(167,139,250,0.2)'"
+                onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <i data-lucide="printer" style="width:14px; height:14px;"></i>
+                Export Data
+            </button>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- On Time — Pink -->
+        <div style="background: linear-gradient(135deg, #fdf2f8, #fce7f3); border:1px solid #FBCFE8; border-radius:24px; padding:22px; box-shadow:0 4px 16px rgba(251,207,232,0.2); transition:all 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 24px rgba(251,207,232,0.3)'"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(251,207,232,0.2)'">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:14px;">
+                <p style="font-size:10px; font-weight:800; color:#f9a8d4; text-transform:uppercase; letter-spacing:0.08em;">On Time Submission</p>
+                <span style="font-size:13px; font-weight:800; color:#be185d;">100%</span>
+            </div>
+            <div style="width:100%; height:6px; background:#fce7f3; border-radius:100px; overflow:hidden;">
+                <div style="width:100%; height:100%; background: linear-gradient(to right, #FBCFE8, #f9a8d4); border-radius:100px;"></div>
+            </div>
+        </div>
+
+        <!-- Quality — Mint -->
+        <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); border:1px solid #6EE7B7; border-radius:24px; padding:22px; box-shadow:0 4px 16px rgba(110,231,183,0.15); transition:all 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:14px;">
+                <p style="font-size:10px; font-weight:800; color:#6EE7B7; text-transform:uppercase; letter-spacing:0.08em;">Quality of Work</p>
+                <span style="font-size:13px; font-weight:800; color:#047857;">100%</span>
+            </div>
+            <div style="width:100%; height:6px; background:#d1fae5; border-radius:100px; overflow:hidden;">
+                <div style="width:100%; height:100%; background: linear-gradient(to right, #6EE7B7, #34d399); border-radius:100px;"></div>
+            </div>
+        </div>
+
+        <!-- Leave — Light Blue -->
+        <div style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border:1px solid #BFDBFE; border-radius:24px; padding:22px; box-shadow:0 4px 16px rgba(191,219,254,0.2); transition:all 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:14px;">
+                <p style="font-size:10px; font-weight:800; color:#93c5fd; text-transform:uppercase; letter-spacing:0.08em;">Leave Left</p>
+                <span style="font-size:13px; font-weight:800; color:#1d4ed8;">100%</span>
+            </div>
+            <div style="width:100%; height:6px; background:#dbeafe; border-radius:100px; overflow:hidden;">
+                <div style="width:100%; height:100%; background: linear-gradient(to right, #BFDBFE, #93c5fd); border-radius:100px;"></div>
+            </div>
+        </div>
+
+        <!-- Overall — Lavender -->
+        <div style="background: linear-gradient(135deg, #faf5ff, #ede9fe); border:1px solid #A78BFA; border-radius:24px; padding:22px; box-shadow:0 4px 16px rgba(167,139,250,0.15); transition:all 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:14px;">
+                <p style="font-size:10px; font-weight:800; color:#A78BFA; text-transform:uppercase; letter-spacing:0.08em;">Overall Performance</p>
+                <span style="font-size:13px; font-weight:800; color:#7c3aed;">100%</span>
+            </div>
+            <div style="width:100%; height:6px; background:#ede9fe; border-radius:100px; overflow:hidden;">
+                <div style="width:100%; height:100%; background: linear-gradient(to right, #A78BFA, #8b5cf6); border-radius:100px;"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script>
+    function loadTask(id) {
+        window.location.assign('/rest/viewtask/' + id);
+    }
+</script>
+
+<%- include( '../public/nav/footer.ejs'); %>

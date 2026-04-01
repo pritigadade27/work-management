@@ -1,0 +1,108 @@
+<!-- Sidebar Navigation -->
+<aside id="sidebar" class="fixed left-0 top-0 h-full w-64 sidebar-transition z-50 -translate-x-full lg:translate-x-0"
+    style="background: linear-gradient(180deg, #faf8ff 0%, #f3f0ff 100%); border-right: 1px solid #e9e4ff;">
+    <div class="p-6 flex flex-col h-full">
+
+        <!-- Logo -->
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm"
+                    style="background: linear-gradient(135deg, #ddd6fe, #A78BFA);">
+                    <i data-lucide="<%= (typeof role !== 'undefined' && role == 2) ? 'shield-check' : 'layout-grid' %>" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-lg font-bold tracking-tight" style="color: #374151;">Workoholic</span>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl transition-all" style="color: #A78BFA;">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Nav Links -->
+        <nav class="space-y-1 flex-1 overflow-y-auto pr-1 custom-scrollbar">
+
+            <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && currentPage === 'dashboard') ? 'active-nav' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && currentPage === 'dashboard') ? 'background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #7c3aed; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="home" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/tasks" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && currentPage === 'tasks') ? 'active-nav' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && currentPage === 'tasks') ? 'background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #7c3aed; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="clipboard-check" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>Tasks</span>
+            </a>
+
+            <% if (typeof role !== 'undefined' && role == 2) { %>
+            <a href="/employees" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && currentPage === 'employees') ? 'active-nav-mint' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && currentPage === 'employees') ? 'background: linear-gradient(135deg, #ecfdf5, #a7f3d0); color: #065f46; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="users" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>Employees</span>
+            </a>
+            <a href="/leave-approve" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && (currentPage === 'leaves' || currentPage === 'leave-approve')) ? 'active-nav-mint' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && (currentPage === 'leaves' || currentPage === 'leave-approve')) ? 'background: linear-gradient(135deg, #ecfdf5, #a7f3d0); color: #065f46; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="calendar-check" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>Leave Approvals</span>
+            </a>
+            <% } else { %>
+            <a href="/apply-leave" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && (currentPage === 'leaves' || currentPage === 'apply-leave')) ? 'active-nav-pink' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && (currentPage === 'leaves' || currentPage === 'apply-leave')) ? 'background: linear-gradient(135deg, #fdf2f8, #FBCFE8); color: #9d174d; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="calendar-plus" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>Request Leave</span>
+            </a>
+            <% } %>
+
+            <a href="/jobpool" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && currentPage === 'jobpool') ? 'active-nav' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && currentPage === 'jobpool') ? 'background: linear-gradient(135deg, #eff6ff, #BFDBFE); color: #1e40af; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="briefcase" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>Job Pool</span>
+            </a>
+
+            <div class="h-px mx-3 my-3" style="background: linear-gradient(to right, transparent, #ddd6fe, transparent);"></div>
+
+            <a href="/profile" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-medium
+                <%= (typeof currentPage !== 'undefined' && currentPage === 'profile') ? 'active-nav' : 'inactive-nav' %>"
+                style="<%= (typeof currentPage !== 'undefined' && currentPage === 'profile') ? 'background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #7c3aed; font-weight: 700;' : 'color: #6b7280;' %>">
+                <i data-lucide="user-circle" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+
+        <!-- Logout -->
+        <div class="pt-4 mt-auto" style="border-top: 1px solid #fce7f3;">
+            <a href="/logout" class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all group text-sm font-semibold cursor-pointer"
+                style="color: #ec4899;" onmouseover="this.style.background='#fdf2f8'" onmouseout="this.style.background='transparent'">
+                <i data-lucide="log-out" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+                <span>Logout Session</span>
+            </a>
+        </div>
+
+    </div>
+</aside>
+
+<!-- Mobile Overlay -->
+<div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden lg:hidden" style="background: rgba(167,139,250,0.08); backdrop-filter: blur(2px);"></div>
+
+<style>
+    .inactive-nav:hover { background: rgba(167,139,250,0.1); color: #7c3aed !important; }
+</style>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const isHidden = sidebar.classList.contains('-translate-x-full');
+        if (isHidden) {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        } else {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+    }
+</script>

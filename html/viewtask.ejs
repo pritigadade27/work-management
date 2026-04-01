@@ -1,0 +1,173 @@
+<%- include( '../public/nav/header.ejs'); %>
+
+<div class="max-w-3xl mx-auto shadow-sm rounded-[2.5rem] border border-slate-100 bg-white overflow-hidden fade-in pb-4">
+    <!-- Header -->
+    <div class="bg-indigo-50/50 px-10 py-10 border-b border-indigo-100 flex items-center justify-between text-left">
+        <div class="flex items-center gap-5">
+            <div class="w-14 h-14 bg-indigo-100 rounded-3xl flex items-center justify-center text-indigo-600 shadow-xl shadow-indigo-50 border border-indigo-200">
+                <i data-lucide="clipboard-check" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Submit Task Work</h2>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase font-extrabold tracking-widest leading-none">Task ID: <%=data[0]._id%></p>
+            </div>
+        </div>
+        <div class="hidden sm:block">
+             <span class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-500 text-[10px] font-extrabold uppercase tracking-widest border border-indigo-100 shadow-sm leading-none">Active Assignment</span>
+        </div>
+    </div>
+
+    <!-- Form Body -->
+    <form id="taskSubmissionForm" class="p-10 space-y-10 text-left">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <!-- Task ID (Hidden) -->
+            <input type="hidden" id="taskid" name="taskid" value="<%=data[0]._id%>">
+
+            <!-- Task Name -->
+            <div class="space-y-3">
+                <label class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
+                    Task Title
+                </label>
+                <div class="px-6 py-4 rounded-2xl bg-indigo-50/30 border border-slate-100 text-slate-700 font-bold text-sm shadow-sm ring-1 ring-slate-50">
+                    <%=data[0].task%>
+                </div>
+            </div>
+
+            <!-- Status Selection -->
+            <div class="space-y-3">
+                <label for="status" class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                    <i data-lucide="activity" class="w-4 h-4 text-slate-400"></i>
+                    Update Progress
+                </label>
+                <div class="relative group">
+                    <select id="status" name="status" class="w-full appearance-none px-6 py-4 rounded-2xl bg-indigo-50/30 border border-slate-100 focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 outline-none transition-all text-slate-700 shadow-sm cursor-pointer font-bold text-sm">
+                        <option value="0">Pending (Private Draft)</option>
+                        <option value="1">Request Review (In Progress)</option>
+                        <option value="2">Final Submission (Complete)</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none group-focus-within:text-indigo-500 transition-colors"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message -->
+        <div class="space-y-3">
+            <label for="empmessage" class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-slate-400"></i>
+                Submission Notes
+            </label>
+            <textarea id="empmessage" name="employeemessage" placeholder="Describe your work, progress, or any challenges faced..." rows="5"
+                class="w-full px-6 py-4 rounded-2xl bg-indigo-50/30 border border-slate-100 focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 outline-none transition-all text-slate-700 shadow-sm resize-none font-medium"></textarea>
+        </div>
+
+        <!-- File Upload -->
+        <div class="space-y-3">
+            <label class="text-sm font-bold text-slate-700 ml-1 flex items-center gap-2">
+                <i data-lucide="paperclip" class="w-4 h-4 text-slate-400"></i>
+                Supporting Documents
+            </label>
+            <label for="file" class="flex flex-col items-center justify-center w-full h-40 px-4 transition bg-slate-50 border-2 border-slate-200 border-dashed rounded-[2rem] cursor-pointer hover:bg-indigo-50 hover:border-indigo-300 group/upload relative overflow-hidden">
+                <div class="absolute inset-0 bg-indigo-500/0 group-hover/upload:bg-indigo-500/5 transition-all"></div>
+                <div class="flex flex-col items-center justify-center relative z-10">
+                    <div class="p-3 bg-white rounded-xl shadow-sm mb-3 group-hover/upload:scale-110 transition-transform">
+                        <i data-lucide="upload-cloud" class="w-8 h-8 text-indigo-500"></i>
+                    </div>
+                    <p class="mb-1 text-sm text-slate-600"><span class="font-bold">Choose a file</span> or drag it here</p>
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mt-1">PDF, DOCX, ZIP (MAX 10MB)</p>
+                </div>
+                <input id="file" name="file" type="file" class="hidden" />
+            </label>
+            <div id="file-name-display" class="hidden px-4 py-2 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded-lg border border-emerald-100 mt-2 flex items-center gap-2 uppercase tracking-widest">
+                <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
+                <span id="file-name-text"></span>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-8 border-t border-slate-50">
+            <button type="submit" id="submitBtn" 
+                class="w-full py-5 bg-gradient-to-r from-indigo-400 to-violet-400 hover:from-indigo-500 hover:to-violet-500 text-white rounded-2xl font-bold shadow-lg shadow-indigo-100 transition-all active:scale-[0.98] flex items-center justify-center gap-3 group/btn">
+                <span>Update Submission</span>
+                <i data-lucide="send" class="w-5 h-5 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1"></i>
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // File upload visual feedback
+    $('#file').on('change', function() {
+        const file = this.files[0];
+        if (file) {
+            $('#file-name-text').text(file.name);
+            $('#file-name-display').removeClass('hidden').addClass('flex');
+        }
+    });
+
+    $('#taskSubmissionForm').on('submit', function(e) {
+        e.preventDefault();
+        const $btn = $("#submitBtn");
+        const originalContent = $btn.html();
+        
+        $btn.prop('disabled', true).html('<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Processing...');
+        lucide.createIcons();
+
+        var taskid = $("#taskid").val();
+        var empmessage = $("#empmessage").val();
+        var status = $("#status").val();
+        var file = $('#file').prop('files')[0];
+        
+        var formData = new FormData();
+        formData.append('message', empmessage);
+        formData.append('status', status);
+        if (file) formData.append('file', file);
+        
+        $.ajax({
+            url: "/rest/submittask/" + taskid, 
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(data) {
+                if(data && data.status == 1) {
+                    if (typeof showToast === 'function') {
+                        showToast('Success', 'Task updated successfully and manager notified.', 'success');
+                    }
+                    $btn.html('<i data-lucide="check-circle" class="w-5 h-5"></i> Updated Successfully');
+                    $btn.removeClass('bg-indigo-500').addClass('bg-emerald-500');
+                    
+                    setTimeout(() => {
+                        $btn.removeClass('bg-emerald-500').addClass('bg-indigo-500');
+                        $btn.html(originalContent);
+                        $btn.prop('disabled', false);
+                        lucide.createIcons();
+                    }, 3000);
+                } else {
+                    if (typeof showToast === 'function') {
+                        showToast('Submission Failed', 'Check your connection and try again.', 'error');
+                    }
+                    $btn.html('<i data-lucide="alert-circle" class="w-5 h-5"></i> Failed');
+                    setTimeout(() => {
+                        $btn.html(originalContent);
+                        $btn.prop('disabled', false);
+                        lucide.createIcons();
+                    }, 2000);
+                }
+            },
+            error: function() {
+                if (typeof showToast === 'function') {
+                    showToast('Network Error', 'The server could not be reached.', 'error');
+                }
+                $btn.html('<i data-lucide="wifi-off" class="w-5 h-5"></i> Error');
+                setTimeout(() => {
+                    $btn.html(originalContent);
+                    $btn.prop('disabled', false);
+                    lucide.createIcons();
+                }, 2000);
+            }
+        });
+    });
+</script>
+
+<%- include( '../public/nav/footer.ejs'); %>

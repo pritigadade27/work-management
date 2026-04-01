@@ -1,0 +1,108 @@
+<div class="max-w-3xl mx-auto shadow-sm rounded-[2.5rem] border border-slate-100 bg-white overflow-hidden fade-in">
+    <!-- Header -->
+    <div class="bg-emerald-50 px-10 py-8 border-b border-emerald-100 flex items-center gap-4 text-emerald-600 text-left">
+        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm shadow-emerald-100 border border-emerald-200">
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+        </div>
+        <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-800">Add to Address Book</h2>
+            <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mt-1">Expand your network</p>
+        </div>
+    </div>
+
+    <!-- Form Content -->
+    <form id="contact" action="addaddress" method="post" class="p-10 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Name -->
+            <div class="space-y-2">
+                <label for="name" class="text-sm font-bold text-slate-700 ml-1">Full Name</label>
+                <div class="relative group">
+                    <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-emerald-500 transition-colors"></i>
+                    <input id="name" name="name" type="text" placeholder="John Doe" required autofocus
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-slate-700 shadow-sm shadow-slate-100/50">
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="space-y-2">
+                <label for="email" class="text-sm font-bold text-slate-700 ml-1">Email Address</label>
+                <div class="relative group">
+                    <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-emerald-500 transition-colors"></i>
+                    <input id="email" name="email" type="email" placeholder="john@example.com" required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-slate-700 shadow-sm shadow-slate-100/50">
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="space-y-2">
+                <label for="phone" class="text-sm font-bold text-slate-700 ml-1 font-sans">Phone Number <span class="font-normal text-slate-400">(Optional)</span></label>
+                <div class="relative group">
+                    <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-emerald-500 transition-colors"></i>
+                    <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-slate-700 shadow-sm shadow-slate-100/50">
+                </div>
+            </div>
+
+            <!-- Organization -->
+            <div class="space-y-2">
+                <label for="organization" class="text-sm font-bold text-slate-700 ml-1">Company / Organization</label>
+                <div class="relative group">
+                    <i data-lucide="building-2" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-emerald-500 transition-colors"></i>
+                    <input id="organization" name="organization" type="text" placeholder="Workoholic Inc." required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-slate-700 shadow-sm shadow-slate-100/50">
+                </div>
+            </div>
+
+            <!-- Job Profile -->
+            <div class="space-y-2">
+                <label for="jobProfile" class="text-sm font-bold text-slate-700 ml-1">Job Profile</label>
+                <div class="relative group">
+                    <i data-lucide="briefcase" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-emerald-500 transition-colors"></i>
+                    <input id="jobProfile" name="jobProfile" type="text" placeholder="Software Architect" required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-slate-700 shadow-sm shadow-slate-100/50">
+                </div>
+            </div>
+
+            <!-- City/State/Country -->
+            <div class="grid grid-cols-3 gap-3 md:col-span-2">
+                <div class="space-y-2">
+                    <label for="city" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">City</label>
+                    <input id="city" name="city" type="text" placeholder="City" required
+                        class="w-full px-4 py-3 rounded-xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-sm">
+                </div>
+                <div class="space-y-2">
+                    <label for="state" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">State</label>
+                    <input id="state" name="state" type="text" placeholder="State" required
+                        class="w-full px-4 py-3 rounded-xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-sm">
+                </div>
+                <div class="space-y-2">
+                    <label for="country" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Country</label>
+                    <input id="country" name="country" type="text" placeholder="Country" required
+                        class="w-full px-4 py-3 rounded-xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-sm">
+                </div>
+            </div>
+
+            <!-- Website -->
+            <div class="md:col-span-2 space-y-2">
+                <label for="website" class="text-sm font-bold text-slate-700 ml-1">Website <span class="font-normal text-slate-400">(Optional)</span></label>
+                <div class="relative group">
+                    <i data-lucide="globe" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-emerald-500 transition-colors"></i>
+                    <input id="website" name="website" type="url" placeholder="https://example.com"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50/30 border border-slate-100 focus:bg-white focus:border-emerald-300 focus:ring-4 focus:ring-emerald-50 outline-none transition-all text-slate-700 shadow-sm shadow-slate-100/50">
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-50">
+            <button type="submit" id="contact-submit" 
+                class="w-full py-4 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl font-bold shadow-lg shadow-emerald-100 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                <span>Add Member to Network</span>
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>

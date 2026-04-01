@@ -1,0 +1,176 @@
+<%- include( '../public/nav/header.ejs'); %>
+
+<div class="max-w-4xl mx-auto space-y-8 fade-in pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 text-left">
+        <div>
+            <h1 style="font-size:28px; font-weight:800; color:#374151; letter-spacing:-0.5px;">Your Profile</h1>
+            <p style="color:#A78BFA; margin-top:6px; font-size:14px;">Manage your personal information and account settings</p>
+        </div>
+        <%if (locals.isNew){ %>
+        <div class="bg-rose-50 border border-rose-100 p-4 rounded-2xl flex items-center justify-between gap-4 text-rose-600 animate-pulse">
+            <div class="flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                <p class="text-sm font-semibold">Please complete your profile</p>
+            </div>
+            <a href="/deleteaccount" class="text-xs font-bold hover:underline">Delete Account</a>
+        </div>
+        <% }%>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Sidebar: Photo & Role -->
+        <div class="lg:col-span-1 space-y-6 text-left">
+            <div style="background:#fff; border-radius:28px; border:1px solid #ede9fe; padding:32px; box-shadow:0 4px 20px rgba(167,139,250,0.08); text-align:center;">
+                <div class="relative w-32 h-32 mx-auto mb-6 group">
+                   <img src="/<%=userid%>/photos/view" onerror="this.onerror=null;this.src='https://i.ibb.co/yNGW4gg/avatar.png';" 
+                        id="blah" alt="Avatar" style="width:100%;height:100%;border-radius:22px;object-fit:cover;border:3px solid #ede9fe;box-shadow:0 8px 24px rgba(167,139,250,0.15);">
+                    
+                    <label for="fileToUpload" style="position:absolute;bottom:-8px;right:-8px;width:38px;height:38px;background:linear-gradient(135deg,#fce7f3,#FBCFE8);border-radius:12px;box-shadow:0 4px 12px rgba(251,207,232,0.4);border:2px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;color:#be185d;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <i data-lucide="camera" style="width:18px;height:18px;"></i>
+                        <input type="file" id="fileToUpload" class="hidden" accept=".png,.jpg,jpeg,.PNG,.JPEG" name="fileToUpload" onchange="previewImage(this)">
+                    </label>
+                </div>
+                
+                <h2 id="student" style="font-size:18px; font-weight:700; color:#374151;" class="capitalize">User Name</h2>
+                <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px;">
+                    <span id="name-role" style="font-size:10px; font-weight:800; color:#A78BFA; background:#faf5ff; padding:4px 12px; border-radius:100px; border:1px solid #ede9fe; text-transform:uppercase; letter-spacing:0.08em;">Employee</span>
+                    <a href="/switch_role" style="font-size:12px; font-weight:700; color:#6EE7B7; text-decoration:none;" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#6EE7B7'">Switch</a>
+                </div>
+
+                <div id="status" class="mt-4 text-[10px] font-bold uppercase tracking-widest min-h-[1rem]"></div>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#eff6ff,#BFDBFE); border-radius:28px; padding:28px; border:1px solid #BFDBFE; box-shadow:0 4px 16px rgba(191,219,254,0.25); position:relative; overflow:hidden;">
+                <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;background:rgba(255,255,255,0.3);border-radius:50%;filter:blur(20px);"></div>
+                <div style="position:relative;z-index:1;">
+                    <h3 style="font-size:16px; font-weight:700; color:#1d4ed8; margin-bottom:8px;">💡 Security Tip</h3>
+                    <p style="color:#3b82f6; font-size:13px; line-height:1.6;">Keep your contact details up to date to ensure important notifications reach you on time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 text-left">
+            <div style="background:#fff; border-radius:28px; border:1px solid #ede9fe; padding:32px; box-shadow:0 4px 20px rgba(167,139,250,0.08);">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Full Name -->
+                    <div class="space-y-2">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;">
+                            <i data-lucide="user" style="width:14px;height:14px;color:#A78BFA;"></i>
+                            Full Name
+                        </label>
+                        <input type="text" name="fname" id="fname" maxlength="100" placeholder="Enter your name" required
+                            style="width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid #ddd6fe;background:#faf8ff;color:#374151;font-size:14px;transition:all 0.2s;outline:none;"
+                            onfocus="this.style.borderColor='#A78BFA';this.style.boxShadow='0 0 0 3px rgba(167,139,250,0.15)'"
+                            onblur="this.style.borderColor='#ddd6fe';this.style.boxShadow='none'">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="space-y-2" style="opacity:0.75;">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;">
+                            <i data-lucide="mail" style="width:14px;height:14px;color:#A78BFA;"></i>
+                            Email Address
+                        </label>
+                        <div style="position:relative;">
+                            <input type="email" name="email" id="username" maxlength="150" value="<%= username %>" required readonly
+                                style="width:100%;padding:14px 48px 14px 18px;border-radius:14px;border:1.5px solid #f3f4f6;background:#f9fafb;color:#9ca3af;font-size:14px;cursor:not-allowed;outline:none;">
+                            <i data-lucide="lock" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#d1d5db;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="space-y-2">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;">
+                            <i data-lucide="phone" style="width:14px;height:14px;color:#6EE7B7;"></i>
+                            Contact Number
+                        </label>
+                        <input type="tel" name="mobile" id="mobile" maxlength="10" placeholder="10-digit number" required
+                            style="width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid #ddd6fe;background:#faf8ff;color:#374151;font-size:14px;transition:all 0.2s;outline:none;"
+                            onfocus="this.style.borderColor='#A78BFA';this.style.boxShadow='0 0 0 3px rgba(167,139,250,0.15)'"
+                            onblur="this.style.borderColor='#ddd6fe';this.style.boxShadow='none'">
+                    </div>
+
+                    <!-- Organization -->
+                    <div class="space-y-2">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;">
+                            <i data-lucide="building" style="width:14px;height:14px;color:#BFDBFE;"></i>
+                            Organization
+                        </label>
+                        <input type="text" name="address" id="org" maxlength="250" placeholder="Department/Org" required
+                            style="width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid #ddd6fe;background:#faf8ff;color:#374151;font-size:14px;transition:all 0.2s;outline:none;"
+                            onfocus="this.style.borderColor='#A78BFA';this.style.boxShadow='0 0 0 3px rgba(167,139,250,0.15)'"
+                            onblur="this.style.borderColor='#ddd6fe';this.style.boxShadow='none'">
+                    </div>
+                </div>
+
+                <div style="padding-top:24px; margin-top:24px; border-top:1px solid #f3f0ff;">
+                    <button type="button" id="updateButton" value="<%=userid%>" 
+                        style="width:100%;padding:16px;border-radius:16px;font-weight:700;font-size:14px;color:white;border:none;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#A78BFA,#FBCFE8,#BFDBFE);box-shadow:0 6px 20px rgba(167,139,250,0.3);"
+                        onmouseover="this.style.transform='scale(1.02)';this.style.boxShadow='0 8px 24px rgba(167,139,250,0.4)'"
+                        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 20px rgba(167,139,250,0.3)'"
+                        onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1.02)'">
+                        <i data-lucide="save" style="width:18px;height:18px;"></i>
+                        <span>Save Profile Changes</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Logout / Danger Zone ── -->
+<div class="max-w-4xl mx-auto mt-6 pb-4">
+    <div style="background:#fff; border-radius:24px; border:1.5px solid #fce7f3; padding:24px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; box-shadow:0 2px 12px rgba(251,207,232,0.1);">
+        <div>
+            <p style="font-size:14px; font-weight:700; color:#374151; margin:0;">Session</p>
+            <p style="font-size:12px; color:#A78BFA; margin:4px 0 0;">You are currently signed in. Logging out will end your session.</p>
+        </div>
+        <a href="/logout"
+            style="display:inline-flex; align-items:center; gap:8px; padding:11px 24px; border-radius:14px; font-size:13px; font-weight:700; color:#be185d; background:linear-gradient(135deg,#fff1f2,#fce7f3); border:1.5px solid #FBCFE8; text-decoration:none; transition:all 0.2s; cursor:pointer;"
+            onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 4px 14px rgba(251,207,232,0.4)'"
+            onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+            <i data-lucide="log-out" style="width:16px; height:16px;"></i>
+            Logout
+        </a>
+    </div>
+</div>
+
+<script src="/js/profile.js"></script>
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            document.getElementById('blah').src = window.URL.createObjectURL(input.files[0]);
+            
+            // Auto-trigger upload logic
+            $('#status').html("<span class='text-indigo-500 animate-pulse'>Uploading...</span>");
+            var file_data = $('#fileToUpload').prop('files')[0];
+            var form_data = new FormData();
+            form_data.append('image', file_data);
+            $.ajax({
+                url: '<%=userid%>/photos/add',
+                dataType: 'text',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (response) {
+                    if (typeof showToast === 'function') {
+                        showToast('Success', 'Profile picture updated successfully', 'success');
+                    }
+                    $('#status').html("<span class='text-emerald-500'>Upload complete</span>");
+                    setTimeout(() => $('#status').html(""), 2000);
+                    // Update top nav pic too
+                    $('#profilepic').attr('src', window.URL.createObjectURL(input.files[0]));
+                },
+                error: function (response) {
+                    if (typeof showToast === 'function') {
+                        showToast('Upload Failed', 'There was an error updating your picture', 'error');
+                    }
+                    $('#status').html("<span class='text-rose-500'>Upload failed</span>");
+                }
+            });
+        }
+    }
+</script>
+
+<%- include( '../public/nav/footer.ejs'); %>

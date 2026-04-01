@@ -1,0 +1,88 @@
+<%- include( '../public/nav/header.ejs'); %>
+
+<!-- Add Member Section -->
+<%- include( './addteampeople.ejs' ); %>
+
+<div class="mt-16 space-y-8 fade-in pb-12">
+    <!-- Section Header -->
+    <div class="flex items-center justify-between text-left">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 shadow-lg shadow-indigo-50 border border-indigo-200">
+                <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Active Team Members</h2>
+        </div>
+        <div class="px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-500 text-[10px] font-bold uppercase tracking-wider border border-indigo-100 shadow-sm">
+            <%= (typeof data !== 'undefined' ? data.length : 0) %> Total
+        </div>
+    </div>
+
+    <!-- Members Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="viewteams">
+        <% if (typeof data !== 'undefined' && data.length > 0) { %>
+            <% for(var i=0; i < data.length; i++) { %>
+            <div id="member-<%= data[i]._id %>" class="group bg-white rounded-[2rem] border border-slate-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden text-center">
+                <!-- Decorative circle -->
+                <div class="absolute -right-4 -top-4 w-20 h-20 bg-indigo-100/50 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="relative mb-4">
+                        <img src="/<%= data[i]._id%>/photos/view" 
+                            onerror="this.onerror=null;this.src='https://i.ibb.co/yNGW4gg/avatar.png';" 
+                            class="w-20 h-20 rounded-3xl object-cover border-4 border-white shadow-lg bg-slate-100 group-hover:scale-105 transition-transform ring-1 ring-slate-100" />
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-white shadow-sm" title="Online"></div>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors capitalize">
+                        <%= data[i].name %>
+                    </h3>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">
+                        <%= data[i].phone || 'No phone set' %>
+                    </p>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2 mt-6 opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <button class="p-2.5 rounded-xl bg-indigo-50 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-all shadow-sm border border-indigo-100">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="deletemember('<%= data[i]._id %>')" class="p-2.5 rounded-xl bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white transition-all shadow-sm border border-rose-100">
+                            <i data-lucide="user-minus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+        <% } else { %>
+            <div class="col-span-full py-12 text-center text-slate-400">
+                <i data-lucide="users-2" class="w-12 h-12 mx-auto mb-4 opacity-20"></i>
+                <p class="text-sm font-medium">No team members onboarded yet.</p>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    function deletemember(id) {
+        if (!confirm('Are you sure you want to remove this team member?')) return;
+        
+        const $card = $('#member-' + id);
+        $card.addClass('opacity-50 pointer-events-none scale-95');
+        
+        const link = "/rest/" + id + "/delete";
+        $.get(link, function (result) {
+            if (result.status == 1) {
+                if (typeof showToast === 'function') {
+                    showToast('Member Removed', 'Team member has been deleted successfully.', 'success');
+                }
+                $card.fadeOut(400, function() { $(this).remove(); });
+            } else {
+                if (typeof showToast === 'function') {
+                    showToast('Failed', 'Error removing member. Please try again.', 'error');
+                }
+                $card.removeClass('opacity-50 pointer-events-none scale-95');
+            }
+        });
+    }
+</script>
+
+<%- include( '../public/nav/footer.ejs'); %>
